@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Parking System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1424;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+header {
+    background: linear-gradient(135deg, #10243d, #174b70);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    margin: 0;
+    color: white;
+}
+
+header p {
+    color: #b8d9ef;
+    font-size: 18px;
+}
+
+nav {
+    background: #111f33;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: #7dd3fc;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: white;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+section {
+    background: #142238;
+    padding: 30px;
+    margin: 25px 0;
+    border-radius: 16px;
+    border: 1px solid #263d55;
+}
+
+h2 {
+    color: #38bdf8;
+    margin-top: 0;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #1c3048;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.status {
+    padding: 20px;
+    border-radius: 12px;
+    background: #1c3048;
+    border-top: 5px solid;
+}
+
+.safe {
+    border-color: #22c55e;
+}
+
+.caution {
+    border-color: #eab308;
+}
+
+.warning {
+    border-color: #f97316;
+}
+
+.stop {
+    border-color: #ef4444;
+}
+
+.safe h3 {
+    color: #22c55e;
+}
+
+.caution h3 {
+    color: #eab308;
+}
+
+.warning h3 {
+    color: #f97316;
+}
+
+.stop h3 {
+    color: #ef4444;
+}
+
+.button {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 6px;
+}
+
+.button:hover {
+    background: #0369a1;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    background: #0b1424;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #34465c;
+    text-align: left;
+}
+
+th {
+    background: #1c3048;
+    color: #7dd3fc;
+}
+
+footer {
+    background: #111f33;
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: auto;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <p>ARDUINO COURSE PROJECT</p>
+
+    <h1>Smart Parking System</h1>
+
+    <p>Ultrasonic Distance Detection and Parking Assistance</p>
+
+    <p>Developed by Abdullaev Saidusmon</p>
+
+    <a class="button"
+       href="https://wokwi.com/projects/476984169185015809"
+       target="_blank" rel="noopener">
+       Launch Wokwi Simulation
+    </a>
+</header>
+
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#operation">Operation</a>
+    <a href="#development">Development</a>
+    <a href="#testing">Testing</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#files">Project Files</a>
+</nav>
+
+<main>
+
+<section id="overview">
+    <h2>Project Overview</h2>
+
+    <p>
+        The Smart Parking System is an Arduino-based
+        educational prototype designed to assist drivers
+        during parking.
+    </p>
+
+    <p>
+        The system measures the distance between an ultrasonic
+        sensor and an obstacle. Depending on the measured
+        distance, it provides visual and sound notifications
+        to inform the user about nearby objects.
+    </p>
+
+    <h2>Project Objectives</h2>
+    <ul>
+        <li>Measure distance using an ultrasonic sensor.</li>
+        <li>Display distance information in real time.</li>
+        <li>Provide different levels of parking warnings.</li>
+        <li>Use sound and light indicators.</li>
+        <li>Develop a functional Arduino prototype.</li>
+    </ul>
+</section>
+
+<section id="hardware">
+    <h2>Hardware Components</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Arduino Uno</h3>
+            <p>
+                Controls the system and processes
+                information from the sensor.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Ultrasonic Sensor</h3>
+            <p>
+                Measures the distance between the
+                sensor and an obstacle.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>LCD Display</h3>
+            <p>
+                Displays the measured distance
+                and current parking status.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Buzzer</h3>
+            <p>
+                Produces different sound signals
+                depending on the distance.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>LED Indicator</h3>
+            <p>
+                Provides a visual warning when
+                an obstacle is nearby.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Connecting Components</h3>
+            <p>
+                Breadboard, connecting wires
+                and supporting electronic components.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="operation">
+    <h2>How the System Works</h2>
+
+    <p>
+        The ultrasonic sensor sends a short sound pulse
+        and measures the time required for the reflected
+        signal to return.
+    </p>
+
+    <p>
+        Arduino calculates the distance using the measured
+        travel time and updates the LCD display, LED and buzzer.
+    </p>
+
+    <div class="card">
+        <h3>Distance Calculation</h3>
+
+        <p>Distance = Duration × 0.034 / 2</p>
+
+        <p>
+            The result is divided by two because the signal
+            travels to the obstacle and back to the sensor.
+        </p>
+    </div>
+
+    <h2 style="margin-top:30px;">Parking Status Levels</h2>
+
+    <div class="grid">
+
+        <div class="status safe">
+            <h3>SAFE</h3>
+            <strong>Above 100 cm</strong>
+            <p>LED off and buzzer silent.</p>
+        </div>
+
+        <div class="status caution">
+            <h3>CAUTION</h3>
+            <strong>51–100 cm</strong>
+            <p>LED on and slow sound signals.</p>
+        </div>
+
+        <div class="status warning">
+            <h3>WARNING</h3>
+            <strong>21–50 cm</strong>
+            <p>LED on and faster sound signals.</p>
+        </div>
+
+        <div class="status stop">
+            <h3>STOP</h3>
+            <strong>0–20 cm</strong>
+            <p>LED on and rapid sound signals.</p>
+        </div>
+
+    </div>
+
+    <p>
+        If no echo is received or the calculated distance
+        exceeds 400 cm, the display shows NO OBSTACLE.
+    </p>
+</section>
+
+<section>
+    <h2>Arduino Pin Configuration</h2>
+
+    <table>
+        <tr>
+            <th>Component</th>
+            <th>Arduino Pin</th>
+        </tr>
+
+        <tr>
+            <td>Ultrasonic TRIG</td>
+            <td>D9</td>
+        </tr>
+
+        <tr>
+            <td>Ultrasonic ECHO</td>
+            <td>D10</td>
+        </tr>
+
+        <tr>
+            <td>Buzzer</td>
+            <td>D8</td>
+        </tr>
+
+        <tr>
+            <td>LED</td>
+            <td>D7</td>
+        </tr>
+
+        <tr>
+            <td>LCD SDA</td>
+            <td>A4</td>
+        </tr>
+
+        <tr>
+            <td>LCD SCL</td>
+            <td>A5</td>
+        </tr>
+    </table>
+</section>
+
+<section id="development">
+    <h2>Project Development</h2>
+
+    <div class="grid">
+      <div class="card">
+            <h3>01. Planning</h3>
+            <p>
+                Selecting the project idea and
+                required electronic components.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>02. Circuit Design</h3>
+            <p>
+                Designing the electronic circuit
+                using the Wokwi platform.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>03. Programming</h3>
+            <p>
+                Writing Arduino code for distance
+                measurement and warning conditions.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>04. Physical Prototype</h3>
+            <p>
+                Connecting the physical components
+                and checking system functionality.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="testing">
+    <h2>System Testing</h2>
+
+    <p>
+        The following scenarios describe the expected
+        system behaviour at different distances.
+    </p>
+
+    <table>
+        <tr>
+            <th>Distance</th>
+            <th>Expected Status</th>
+        </tr>
+
+        <tr>
+            <td>150 cm</td>
+            <td style="color:#22c55e;">SAFE</td>
+        </tr>
+
+        <tr>
+            <td>75 cm</td>
+            <td style="color:#eab308;">CAUTION</td>
+        </tr>
+
+        <tr>
+            <td>35 cm</td>
+            <td style="color:#f97316;">WARNING</td>
+        </tr>
+
+        <tr>
+            <td>10 cm</td>
+            <td style="color:#ef4444;">STOP</td>
+        </tr>
+
+        <tr>
+            <td>Above 400 cm</td>
+            <td>NO OBSTACLE</td>
+        </tr>
+    </table>
+</section>
+
+<section>
+    <h2>Risks and Limitations</h2>
+
+    <ul>
+        <li>Incorrect wiring may prevent normal operation.</li>
+
+        <li>Some surfaces may reflect ultrasonic signals poorly.</li>
+
+        <li>Sensor measurements may contain small errors.</li>
+
+        <li>The prototype monitors only one direction.</li>
+
+        <li>
+            A missing echo does not guarantee that
+            the area is clear.
+        </li>
+
+        <li>
+            This educational prototype is not a certified
+            automotive safety system.
+        </li>
+    </ul>
+</section>
+
+<section id="gallery">
+    <h2>Physical Prototype Gallery</h2>
+
+    <div class="gallery">
+
+        <img src="photo_5836956784466268513_y.jpg"
+             alt="Physical prototype photo 1">
+
+        <img src="photo_5836956784466268514_y.jpg"
+             alt="Physical prototype photo 2">
+
+        <img src="photo_5836956784466268515_y.jpg"
+             alt="Physical prototype photo 3">
+
+        <img src="photo_5836956784466268516_y.jpg"
+             alt="Physical prototype photo 4">
+
+    </div>
+</section>
+
+<section>
+    <h2>Interactive Simulation</h2>
+
+    <p>
+        Open the Wokwi project to explore the circuit,
+        change the measured distance and observe
+        the different parking warning levels.
+    </p>
+
+    <a class="button"
+       href="https://wokwi.com/projects/476984169185015809"
+       target="_blank" rel="noopener">
+       Open Wokwi Project
+    </a>
+</section>
+
+<section id="files">
+    <h2>Project Files</h2>
+
+    <p>
+        The source code, circuit configuration and
+        project libraries are available below.
+    </p>
+
+    <a class="button" href="sketch.ino">
+        Source Code
+    </a>
+
+    <a class="button" href="diagram.json">
+        Circuit Configuration
+    </a>
+
+    <a class="button" href="libraries.txt">
+        Libraries
+    </a>
+
+    <a class="button"
+       href="https://github.com/xonsaidusmon-source/smart-parking-system"
+       target="_blank" rel="noopener">
+       GitHub Repository
+    </a>
+</section>
+
+<section>
+    <h2>Future Improvements</h2>
+
+    <ul>
+        <li>Add more ultrasonic sensors.</li>
+        <li>Introduce separate visual indicators.</li>
+        <li>Improve distance measurement accuracy.</li>
+        <li>Develop a more compact physical prototype.</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Conclusion</h2>
+    <p>
+        The Smart Parking System demonstrates how Arduino,
+        sensors and electronic components can be combined
+        to create a parking assistance prototype.
+    </p>
+
+    <p>
+        The project combines distance measurement,
+        conditional programming, electronic circuit design
+        and real-time information display.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <strong>Smart Parking System</strong>
+
+    <p>Abdullaev Saidusmon</p>
+
+    <p>Riga Nordic University | Course Project 2026</p>
+</footer>
+
+</body>
+</html>
