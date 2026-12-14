@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 58.2, "left": -144.6, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -142.5,
+      "left": -234.5,
+      "attrs": { "distance": "42" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -180,
+      "left": 222.6,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -310.4,
+      "left": -90.4,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "uno:5", "ultrasonic1:VCC", "green", [ "v-19.2", "h-226.6", "v-9.6" ] ],
+    [ "uno:9", "ultrasonic1:TRIG", "green", [ "v-28.8", "h-172" ] ],
+    [ "uno:10", "ultrasonic1:ECHO", "green", [ "v-38.4", "h-152.9" ] ],
+    [ "uno:GND.1", "ultrasonic1:GND", "black", [ "v-48", "h-105.3" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v67.2", "h-278.4" ] ],
+    [ "bz1:2", "uno:8", "green", [ "v86.4", "h-230.8" ] ],
+    [ "lcd1:GND", "uno:GND.1", "black", [ "h-67.2", "v134.4", "h124.8", "v201.6" ] ],
+    [ "uno:5", "lcd1:VCC", "green", [ "v-220.8", "h-207.4", "v-105.6" ] ],
+    [ "uno:A5", "lcd1:SCL", "green", [ "v9.5", "h13.9", "v-422.4", "h-220.8", "v-86.4" ] ],
+    [ "uno:A4", "lcd1:SDA", "green", [ "v28.7", "h33", "v-451.2", "h-240", "v-86.4" ] ]
+  ],
+  "dependencies": {}
+}
